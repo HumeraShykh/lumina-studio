@@ -2,7 +2,12 @@
 
 import { useEffect } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import * as ScrollTriggerModule from "gsap/ScrollTrigger";
+
+// Namespace import keeps this working whether the runtime loads the ESM or the CommonJS build.
+const ScrollTrigger =
+  (ScrollTriggerModule as unknown as { ScrollTrigger?: typeof ScrollTriggerModule.ScrollTrigger }).ScrollTrigger ??
+  (ScrollTriggerModule as unknown as { default: typeof ScrollTriggerModule.ScrollTrigger }).default;
 
 export function ScrollStage() {
   useEffect(() => {
