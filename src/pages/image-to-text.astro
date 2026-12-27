@@ -1,0 +1,18 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { Studio } from "@/components/studio";
+---
+
+<Layout
+  title="Image to Text OCR — printed and handwritten"
+  description="Extract printed and handwritten text from PNG, JPG, or WEBP. Supports English, Urdu, and Arabic, and keeps tables where possible."
+>
+  <main class="flex-1 pt-10">
+    <section class="mx-auto w-full max-w-6xl px-4 pb-6 text-center" data-reveal>
+      <p class="text-sm font-medium uppercase tracking-[0.18em] text-green">Image to text</p>
+      <h1 class="mx-auto mt-3 max-w-3xl font-display text-4xl tracking-tight sm:text-5xl">Drop an image. Read the text.</h1>
+      <p class="mx-auto mt-4 max-w-2xl text-muted">Printed pages, handwritten notes, and screenshots. Paste from the clipboard or drop a PNG, JPG, or WEBP.</p>
+    </section>
+    <Studio client:load tool="ocr" />
+  </main>
+</Layout>

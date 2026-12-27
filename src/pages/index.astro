@@ -1,0 +1,48 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { HeroScene } from "@/components/hero-scene";
+import { Studio } from "@/components/studio";
+import { TiltCard } from "@/components/tilt-card";
+---
+
+<Layout
+  title="Lumina Studio — AI Media Studio for Audio, OCR, and Video"
+  description="Transcribe audio, read text from images, generate video from a prompt, and turn YouTube videos into subtitles. Start with 30 free credits. Pay with JazzCash or EasyPaisa."
+>
+  <main class="flex-1">
+    <section class="relative mx-auto grid w-full max-w-6xl items-center gap-8 px-4 pb-8 pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:pt-16">
+      <div data-reveal>
+        <p class="text-sm font-medium uppercase tracking-[0.22em] text-green">Lumina Studio</p>
+        <h1 class="mt-3 max-w-xl font-display text-4xl leading-tight tracking-tight sm:text-6xl">
+          Drop audio. Get a clean transcript.
+        </h1>
+        <p class="mt-4 max-w-xl text-base text-muted sm:text-lg">
+          Audio to text, image OCR, prompt-to-video, and YouTube subtitles — one screen, four tools, 30 free credits.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/login" class="rounded-full bg-green px-5 py-2.5 text-sm font-medium text-paper">Start with 30 credits</a>
+          <a href="/pricing" class="rounded-full border border-line px-5 py-2.5 text-sm">See pricing</a>
+        </div>
+      </div>
+      <div class="relative h-72 overflow-hidden rounded-[2rem] border border-line bg-card/40 sm:h-96" data-parallax="18">
+        <HeroScene client:load />
+      </div>
+    </section>
+
+    <div id="studio" data-reveal>
+      <Studio client:load tool="audio" />
+    </div>
+
+    <section class="mx-auto grid w-full max-w-6xl gap-4 px-4 pb-16 sm:grid-cols-3">
+      <TiltCard client:visible className="rounded-2xl p-4 text-sm leading-6 text-muted" data-reveal>
+        Supports English, Urdu, Roman Urdu, and Arabic, with auto-detect or a manual language choice.
+      </TiltCard>
+      <TiltCard client:visible className="rounded-2xl p-4 text-sm leading-6 text-muted">
+        Export the transcript with one click: copy, TXT, PDF, or SRT subtitles.
+      </TiltCard>
+      <TiltCard client:visible className="rounded-2xl p-4 text-sm leading-6 text-muted">
+        New accounts start with 30 free credits. Audio to text costs 2 credits.
+      </TiltCard>
+    </section>
+  </main>
+</Layout>

@@ -1,0 +1,20 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { PricingBoard } from "@/components/pricing-board";
+---
+
+<Layout
+  title="Pricing — credits in PKR and USD"
+  description="Start with 30 free credits. Starter, Pro, and Agency packages. Pay with JazzCash or EasyPaisa."
+>
+  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-12">
+    <h1 class="text-center font-display text-4xl tracking-tight sm:text-5xl" data-reveal>Simple credit packages</h1>
+    <p class="mx-auto mt-3 max-w-2xl text-center text-muted">
+      Audio to text is 2 credits, image to text is 1, video to text is 3, and prompt to video is 10.
+      Switch between PKR and USD, then pay with JazzCash or EasyPaisa.
+    </p>
+    <div class="mt-8" data-reveal>
+      <PricingBoard client:load />
+    </div>
+  </main>
+</Layout>

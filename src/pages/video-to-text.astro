@@ -1,0 +1,18 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { Studio } from "@/components/studio";
+---
+
+<Layout
+  title="Video and YouTube to Text + SRT subtitles"
+  description="Upload an MP4 or MOV, or paste a YouTube URL. Get a transcript, a short summary, and ready-to-use SRT subtitles."
+>
+  <main class="flex-1 pt-10">
+    <section class="mx-auto w-full max-w-6xl px-4 pb-6 text-center" data-reveal>
+      <p class="text-sm font-medium uppercase tracking-[0.18em] text-green">Video to text</p>
+      <h1 class="mx-auto mt-3 max-w-3xl font-display text-4xl tracking-tight sm:text-5xl">Turn a video into text and subtitles.</h1>
+      <p class="mx-auto mt-4 max-w-2xl text-muted">Upload MP4 or MOV, or paste a YouTube link. Get the transcript, a short summary, and an SRT file.</p>
+    </section>
+    <Studio client:load tool="captions" />
+  </main>
+</Layout>

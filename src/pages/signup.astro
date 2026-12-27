@@ -1,0 +1,11 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { AuthForm } from "@/components/auth-form";
+import { hasGoogleAuth } from "@/lib/config";
+---
+
+<Layout title="Sign up" description="Create a Lumina Studio account and get 30 free credits.">
+  <main class="flex flex-1 items-center px-4 py-12">
+    <AuthForm client:load mode="signup" google={hasGoogleAuth()} />
+  </main>
+</Layout>

@@ -1,0 +1,18 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { Studio } from "@/components/studio";
+---
+
+<Layout
+  title="Prompt to Video — cinematic AI video"
+  description="Turn a one-line idea into a cinematic video. Enhance the prompt, choose 16:9, 9:16, or 1:1, preview the clip, and download MP4."
+>
+  <main class="flex-1 pt-10">
+    <section class="mx-auto w-full max-w-6xl px-4 pb-6 text-center" data-reveal>
+      <p class="text-sm font-medium uppercase tracking-[0.18em] text-green">Prompt to video</p>
+      <h1 class="mx-auto mt-3 max-w-3xl font-display text-4xl tracking-tight sm:text-5xl">Write one line. Get a video.</h1>
+      <p class="mx-auto mt-4 max-w-2xl text-muted">Enhance a simple idea into a cinematic prompt, pick an aspect ratio, and preview the MP4 as soon as it is ready.</p>
+    </section>
+    <Studio client:load tool="video" />
+  </main>
+</Layout>

@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #07080f;
+  --ink: #f4f1ea;
+  --muted: #a7adc2;
+  --line: rgba(255, 255, 255, 0.12);
+  --card: rgba(16, 18, 32, 0.72);
+  --green: #7cf0d2;
+  --green-dark: #49c8ad;
+  --gold: #f0c27a;
+  --violet: #8b7cff;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-green: var(--green);
+  --color-green-dark: var(--green-dark);
+  --color-gold: var(--gold);
+  --font-sans: "Manrope", sans-serif;
+  --font-display: "Syne", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--paper);
+}
+
+body {
+  min-height: 100%;
+  color: var(--ink);
+  font-family: "Manrope", sans-serif;
+  background:
+    radial-gradient(900px 480px at 12% -8%, rgba(124, 240, 210, 0.16), transparent 55%),
+    radial-gradient(800px 420px at 100% 0%, rgba(139, 124, 255, 0.18), transparent 52%),
+    var(--paper);
+}
+
+::selection {
+  background: rgba(124, 240, 210, 0.28);
+}
+
+.font-display {
+  font-family: "Syne", sans-serif;
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px);
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  will-change: transform;
+}
+
+.tilt-card .specular {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 20%),
+    rgba(255, 255, 255, 0.22),
+    transparent 42%
+  );
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tilt-card {
+    transition: none;
+  }
+}

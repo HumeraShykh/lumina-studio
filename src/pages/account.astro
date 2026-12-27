@@ -1,0 +1,10 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { AccountPanel } from "@/components/account-panel";
+---
+
+<Layout title="Account" description="Credits, usage, and payments for your Lumina Studio account." robots="noindex,nofollow">
+  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-12">
+    <AccountPanel client:load />
+  </main>
+</Layout>

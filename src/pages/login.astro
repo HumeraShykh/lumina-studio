@@ -1,0 +1,19 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { AuthForm } from "@/components/auth-form";
+import { hasGoogleAuth } from "@/lib/config";
+
+const error = Astro.url.searchParams.get("error");
+const initialError =
+  error === "email"
+    ? "This email already has an account. Log in with your password, or continue with Google to confirm it."
+    : error === "google"
+      ? "Google sign-in did not finish. Try again."
+      : "";
+---
+
+<Layout title="Log in" description="Log in to Lumina Studio to use your credits." robots="noindex,nofollow">
+  <main class="flex flex-1 items-center px-4 py-12">
+    <AuthForm client:load mode="login" google={hasGoogleAuth()} initialError={initialError} />
+  </main>
+</Layout>
