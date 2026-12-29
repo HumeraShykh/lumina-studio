@@ -90,18 +90,18 @@ export function PricingBoard() {
   return (
     <div>
       <div className="mb-6 flex justify-center">
-        <div className="rounded-full border border-line bg-card p-1 text-sm">
+        <div className="rounded-full border border-line bg-white p-1 text-sm shadow-sm">
           <button
             type="button"
             onClick={() => setCurrency("PKR")}
-            className={`rounded-full px-4 py-1.5 ${currency === "PKR" ? "bg-ink text-paper" : ""}`}
+            className={`btn rounded-full px-4 py-1.5 ${currency === "PKR" ? "bg-ink text-white" : ""}`}
           >
             PKR
           </button>
           <button
             type="button"
             onClick={() => setCurrency("USD")}
-            className={`rounded-full px-4 py-1.5 ${currency === "USD" ? "bg-ink text-paper" : ""}`}
+            className={`btn rounded-full px-4 py-1.5 ${currency === "USD" ? "bg-ink text-white" : ""}`}
           >
             USD
           </button>
@@ -110,23 +110,23 @@ export function PricingBoard() {
       <div className="grid gap-4 lg:grid-cols-4">
         <article className="glass rounded-3xl p-5">
           <h2 className="font-display text-2xl">Free</h2>
-          <p className="mt-2 text-3xl font-medium">0</p>
+          <p className="tabular mt-2 text-3xl font-medium">0</p>
           <p className="mt-2 text-sm text-muted">{PACKAGES.free.blurb}</p>
-          <p className="mt-4 text-sm">30 credits, one time</p>
+          <p className="mt-4 text-sm"><span className="tabular">30</span> credits, one time</p>
         </article>
         {paid.map((pack) => (
           <article
             key={pack.id}
-            className={`rounded-3xl border p-5 ${"popular" in pack && pack.popular ? "border-green bg-green text-paper" : "glass"}`}
+            className={`rounded-3xl border p-5 ${"popular" in pack && pack.popular ? "popular-card border-transparent" : "glass"}`}
           >
             {"popular" in pack && pack.popular && (
-              <p className="text-xs font-medium">Most popular</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em]">Most popular</p>
             )}
             <h2 className="font-display text-2xl">{pack.name}</h2>
-            <p className="mt-2 text-3xl font-medium">
+            <p className="tabular mt-2 text-3xl font-medium">
               {currency === "PKR" ? `Rs ${pack.pkr.toLocaleString("en-PK")}` : `$${pack.usd}`}
             </p>
-            <p className={`mt-2 text-sm ${"popular" in pack && pack.popular ? "text-paper/80" : "text-muted"}`}>
+            <p className={`mt-2 text-sm ${"popular" in pack && pack.popular ? "text-white/85" : "text-muted"}`}>
               {pack.blurb}
             </p>
             <button
@@ -139,8 +139,8 @@ export function PricingBoard() {
                 setMobile("");
                 setCnic("");
               }}
-              className={`mt-5 rounded-full px-4 py-2 text-sm font-medium ${
-                "popular" in pack && pack.popular ? "bg-paper text-green-dark" : "bg-ink text-paper"
+              className={`btn mt-5 px-4 py-2 text-sm ${
+                "popular" in pack && pack.popular ? "bg-white text-ink" : "btn-primary"
               }`}
             >
               Buy credits
@@ -150,7 +150,7 @@ export function PricingBoard() {
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-40 grid place-items-center bg-ink/40 p-4">
+        <div className="fixed inset-0 z-40 grid place-items-center bg-ink/45 p-4">
           <div className="glass w-full max-w-md rounded-3xl p-5">
             <h3 className="font-display text-2xl">Checkout · {open.name}</h3>
             <p className="mt-2 text-sm text-muted">
@@ -161,20 +161,20 @@ export function PricingBoard() {
               <button
                 type="button"
                 onClick={() => setProvider("jazzcash")}
-                className={`rounded-2xl border px-3 py-3 text-sm ${provider === "jazzcash" ? "border-green bg-green/10" : "border-line"}`}
+                className={`rounded-2xl border px-3 py-3 text-sm ${provider === "jazzcash" ? "border-green bg-green/10" : "border-line bg-white"}`}
               >
                 JazzCash
               </button>
               <button
                 type="button"
                 onClick={() => setProvider("easypaisa")}
-                className={`rounded-2xl border px-3 py-3 text-sm ${provider === "easypaisa" ? "border-green bg-green/10" : "border-line"}`}
+                className={`rounded-2xl border px-3 py-3 text-sm ${provider === "easypaisa" ? "border-green bg-green/10" : "border-line bg-white"}`}
               >
                 EasyPaisa
               </button>
             </div>
             <p className="mt-3 text-sm">
-              Amount: Rs {open.pkr.toLocaleString("en-PK")}
+              Amount: <span className="tabular">Rs {open.pkr.toLocaleString("en-PK")}</span>
             </p>
             {walletPaymentId && provider === "jazzcash" && (
               <div className="mt-3 space-y-2">
@@ -182,26 +182,26 @@ export function PricingBoard() {
                   value={mobile}
                   onChange={(event) => setMobile(event.target.value)}
                   placeholder="JazzCash mobile 03XXXXXXXXX"
-                  className="w-full rounded-2xl border border-line bg-paper px-3 py-2 text-sm"
+                  className="w-full rounded-2xl border border-line bg-white px-3 py-2 text-sm"
                 />
                 <input
                   value={cnic}
                   onChange={(event) => setCnic(event.target.value)}
                   placeholder="Last 6 digits of CNIC"
-                  className="w-full rounded-2xl border border-line bg-paper px-3 py-2 text-sm"
+                  className="w-full rounded-2xl border border-line bg-white px-3 py-2 text-sm"
                 />
               </div>
             )}
             {message && <p className="mt-3 text-sm">{message}</p>}
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setOpen(null)} className="rounded-full px-4 py-2 text-sm">
+              <button type="button" onClick={() => setOpen(null)} className="btn btn-secondary px-4 py-2 text-sm">
                 Close
               </button>
               <button
                 type="button"
                 disabled={busy || paidDone}
                 onClick={() => void (walletPaymentId ? payWallet() : checkout())}
-                className="rounded-full bg-green px-4 py-2 text-sm font-medium text-paper disabled:opacity-50"
+                className="btn btn-primary px-4 py-2 text-sm"
               >
                 {busy ? "Processing…" : `Pay with ${provider === "jazzcash" ? "JazzCash" : "EasyPaisa"}`}
               </button>

@@ -30,7 +30,7 @@ export function AccountPanel() {
   if (!me.user) {
     return (
       <p>
-        <a href="/login" className="text-green">
+        <a href="/login" className="font-medium text-green">
           Log in
         </a>{" "}
         to see credits and payments.
@@ -44,9 +44,9 @@ export function AccountPanel() {
         <p className="text-sm text-muted">{me.user.email}</p>
         <h1 className="font-display text-3xl">{me.user.name}</h1>
         <p className="mt-3 text-lg">
-          {me.user.credits} credits · {me.user.plan} plan
+          <span className="tabular">{me.user.credits}</span> credits · {me.user.plan} plan
         </p>
-        <a href="/pricing" className="mt-4 inline-block rounded-full bg-green px-4 py-2 text-sm text-paper">
+        <a href="/pricing" className="btn btn-primary mt-4 inline-flex px-4 py-2 text-sm">
           Buy credits
         </a>
       </section>
@@ -59,7 +59,7 @@ export function AccountPanel() {
               <span>
                 {row.tool} · {row.status}
               </span>
-              <span>
+              <span className="tabular">
                 {row.credits} {Number(row.credits) === 1 ? "credit" : "credits"}
               </span>
             </li>
@@ -75,7 +75,7 @@ export function AccountPanel() {
               <span>
                 {row.package_id} · {row.provider} · {row.status}
               </span>
-              <span>
+              <span className="tabular">
                 {row.currency} {row.amount}
               </span>
             </li>

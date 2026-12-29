@@ -27,10 +27,10 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-paper/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-line bg-paper/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4">
         <a href="/" className="flex shrink-0 items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-green text-sm font-semibold text-paper">
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-[linear-gradient(135deg,#6d28d9,#db2777)] text-sm font-semibold text-white">
             L
           </span>
           <span className="hidden font-display text-xl tracking-tight sm:inline">Lumina Studio</span>
@@ -43,7 +43,7 @@ export function Navbar() {
             <>
               <a
                 href="/account"
-                className="whitespace-nowrap rounded-full border border-line bg-card px-3 py-1.5 font-medium"
+                className="credits-badge tabular whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium"
               >
                 {me.user.credits} credits
               </a>
@@ -55,7 +55,7 @@ export function Navbar() {
               </button>
             </>
           ) : (
-            <a href="/login" className="whitespace-nowrap rounded-full bg-green px-3.5 py-1.5 font-medium text-paper">
+            <a href="/login" className="btn btn-primary whitespace-nowrap px-3.5 py-1.5 text-sm">
               Log in
             </a>
           )}

@@ -58,31 +58,31 @@ export function AuthForm({
       </p>
       <form action={onSubmit} className="mt-5 space-y-3">
         {mode === "signup" && (
-          <input name="name" required placeholder="Name" className="w-full rounded-2xl border border-line bg-paper/60 px-4 py-2.5" />
+          <input name="name" required placeholder="Name" className="w-full rounded-2xl border border-line bg-white px-4 py-2.5" />
         )}
-        <input name="email" type="email" required placeholder="Email" className="w-full rounded-2xl border border-line bg-paper/60 px-4 py-2.5" />
-        <input name="password" type="password" required minLength={8} placeholder="Password" className="w-full rounded-2xl border border-line bg-paper/60 px-4 py-2.5" />
-        {error && <p className="text-sm text-red-300">{error}</p>}
-        <button disabled={busy} className="w-full rounded-full bg-green py-2.5 font-medium text-paper disabled:opacity-50">
+        <input name="email" type="email" required placeholder="Email" className="w-full rounded-2xl border border-line bg-white px-4 py-2.5" />
+        <input name="password" type="password" required minLength={8} placeholder="Password" className="w-full rounded-2xl border border-line bg-white px-4 py-2.5" />
+        {error && <p className="text-sm text-red-700" role="alert">{error}</p>}
+        <button disabled={busy} className="btn btn-primary w-full py-2.5">
           {mode === "signup" ? "Sign up" : "Log in"}
         </button>
       </form>
       {google && (
-        <a href="/api/auth/google" className="mt-3 block rounded-full border border-line py-2.5 text-center text-sm">
+        <a href="/api/auth/google" className="btn btn-secondary mt-3 block w-full py-2.5 text-center text-sm">
           Continue with Google
         </a>
       )}
-      <button type="button" onClick={() => void demo()} className="mt-3 w-full rounded-full border border-line py-2.5 text-sm">
+      <button type="button" onClick={() => void demo()} className="btn btn-secondary mt-3 w-full py-2.5 text-sm">
         Try the demo with 30 credits
       </button>
       <p className="mt-4 text-center text-sm text-muted">
         {mode === "signup" ? (
           <>
-            Already have an account? <a href="/login" className="text-green">Log in</a>
+            Already have an account? <a href="/login" className="font-medium text-green">Log in</a>
           </>
         ) : (
           <>
-            New here? <a href="/signup" className="text-green">Create an account</a>
+            New here? <a href="/signup" className="font-medium text-green">Create an account</a>
           </>
         )}
       </p>

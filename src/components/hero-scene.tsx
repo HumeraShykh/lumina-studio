@@ -18,41 +18,59 @@ export function HeroScene() {
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 40);
-      camera.position.set(0, 0.2, 7.2);
+      camera.position.set(0, 0.35, 7.2);
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
       renderer.setClearColor(0x000000, 0);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
       host.appendChild(renderer.domElement);
 
       const group = new THREE.Group();
       scene.add(group);
-      const palette = [0x7cf0d2, 0x8b7cff, 0xf0c27a, 0x9ad7ff];
+      const palette = [0x7c3aed, 0xdb2777, 0xf97316, 0x06b6d4, 0x8b5cf6, 0xfb7185, 0x22d3ee];
       const orbs: InstanceType<typeof THREE.Mesh>[] = [];
       for (let i = 0; i < 7; i++) {
         const geometry = i % 2 === 0 ? new THREE.IcosahedronGeometry(0.55 + (i % 3) * 0.12, 1) : new THREE.SphereGeometry(0.42 + (i % 3) * 0.1, 32, 32);
         const material = new THREE.MeshPhysicalMaterial({
           color: palette[i % palette.length],
-          roughness: 0.12,
-          metalness: 0.15,
-          transmission: 0.55,
-          thickness: 0.8,
+          roughness: 0.08,
+          metalness: 0.08,
+          transmission: 0.62,
+          thickness: 1.1,
           transparent: true,
-          opacity: 0.92,
+          opacity: 0.94,
           clearcoat: 1,
+          clearcoatRoughness: 0.08,
         });
         const mesh = new THREE.Mesh(geometry, material);
         mesh.position.set(Math.cos(i * 0.9) * 2.3, Math.sin(i * 1.3) * 1.1, (i % 3) - 1);
+        mesh.castShadow = true;
         group.add(mesh);
         orbs.push(mesh);
       }
 
-      scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-      const key = new THREE.PointLight(0x7cf0d2, 18, 20);
-      key.position.set(3, 2, 4);
+      const ground = new THREE.Mesh(
+        new THREE.CircleGeometry(4.6, 48),
+        new THREE.ShadowMaterial({ opacity: 0.16 }),
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.y = -1.85;
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+      const key = new THREE.DirectionalLight(0xffffff, 1.55);
+      key.position.set(3.2, 5.4, 4.2);
+      key.castShadow = true;
+      key.shadow.mapSize.set(1024, 1024);
       scene.add(key);
-      const fill = new THREE.PointLight(0x8b7cff, 14, 20);
-      fill.position.set(-3, -1, 3);
+      const fill = new THREE.PointLight(0xdb2777, 16, 20);
+      fill.position.set(-3, -0.4, 3);
       scene.add(fill);
+      const rim = new THREE.PointLight(0x06b6d4, 12, 18);
+      rim.position.set(2.4, -1, 2);
+      scene.add(rim);
 
       const pointer = { x: 0, y: 0 };
       const onMove = (event: PointerEvent) => {
@@ -96,6 +114,8 @@ export function HeroScene() {
           orb.geometry.dispose();
           (orb.material as InstanceType<typeof THREE.Material>).dispose();
         });
+        ground.geometry.dispose();
+        (ground.material as InstanceType<typeof THREE.Material>).dispose();
         renderer.dispose();
         renderer.domElement.remove();
       };

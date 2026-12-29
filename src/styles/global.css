@@ -1,15 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #07080f;
-  --ink: #f4f1ea;
-  --muted: #a7adc2;
-  --line: rgba(255, 255, 255, 0.12);
-  --card: rgba(16, 18, 32, 0.72);
-  --green: #7cf0d2;
-  --green-dark: #49c8ad;
-  --gold: #f0c27a;
-  --violet: #8b7cff;
+  --paper: #f6f4ef;
+  --ink: #161821;
+  --muted: #4d5568;
+  --line: rgba(22, 24, 33, 0.12);
+  --card: #ffffff;
+  --green: #6d28d9;
+  --green-dark: #5b21b6;
+  --gold: #c2410c;
+  --violet: #7c3aed;
+  --pink: #db2777;
+  --orange: #ea580c;
+  --cyan: #0e7490;
+  --shadow: 0 18px 50px rgba(28, 24, 48, 0.08);
+  --shadow-lg: 0 28px 70px rgba(28, 24, 48, 0.12);
 }
 
 @theme inline {
@@ -21,40 +26,191 @@
   --color-green: var(--green);
   --color-green-dark: var(--green-dark);
   --color-gold: var(--gold);
-  --font-sans: "Manrope", sans-serif;
-  --font-display: "Syne", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-display: "Fraunces", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
   background: var(--paper);
+  color-scheme: light;
 }
 
 body {
   min-height: 100%;
+  overflow-x: hidden;
   color: var(--ink);
-  font-family: "Manrope", sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   background:
-    radial-gradient(900px 480px at 12% -8%, rgba(124, 240, 210, 0.16), transparent 55%),
-    radial-gradient(800px 420px at 100% 0%, rgba(139, 124, 255, 0.18), transparent 52%),
+    radial-gradient(900px 480px at 8% -10%, rgba(124, 58, 237, 0.16), transparent 55%),
+    radial-gradient(760px 420px at 100% 0%, rgba(219, 39, 119, 0.12), transparent 52%),
+    radial-gradient(640px 380px at 80% 100%, rgba(14, 116, 144, 0.1), transparent 50%),
     var(--paper);
 }
 
 ::selection {
-  background: rgba(124, 240, 210, 0.28);
+  background: rgba(124, 58, 237, 0.18);
+}
+
+::placeholder {
+  color: #5b6274;
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 2px solid #6d28d9;
+  outline-offset: 3px;
 }
 
 .font-display {
-  font-family: "Syne", sans-serif;
+  font-family: "Fraunces", serif;
+  font-optical-sizing: auto;
+}
+
+.font-mono,
+.tabular {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.gradient-text {
+  background: linear-gradient(115deg, #6d28d9 0%, #be185d 42%, #c2410c 72%, #0e7490 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .glass {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    0 24px 80px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.88));
+  border: 1px solid rgba(22, 24, 33, 0.08);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(18px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease, background 140ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn:disabled,
+button:disabled {
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.btn-primary:disabled {
+  background: #ddd6fe;
+  color: #4c1d95;
+}
+
+.btn-secondary:disabled {
+  background: #f3f0ea;
+  color: #4d5568;
+  border-color: var(--line);
+}
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(120deg, #6d28d9, #be185d 55%, #c2410c);
+  box-shadow: 0 10px 24px rgba(109, 40, 217, 0.28);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 14px 30px rgba(219, 39, 119, 0.28);
+}
+
+.btn-secondary {
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 16px rgba(28, 24, 48, 0.05);
+}
+
+.btn-secondary:hover {
+  border-color: rgba(109, 40, 217, 0.35);
+}
+
+.credits-badge {
+  background: linear-gradient(120deg, rgba(109, 40, 217, 0.12), rgba(219, 39, 119, 0.12));
+  border: 1px solid rgba(109, 40, 217, 0.18);
+  color: #4c1d95;
+}
+
+.tool-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.tool-tab-pill {
+  display: none;
+}
+
+.tool-tab {
+  position: relative;
+  z-index: 1;
+  border-radius: 1.15rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 1rem 1rem 0.95rem;
+  box-shadow: 0 8px 20px rgba(28, 24, 48, 0.04);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.tool-tab:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.tool-tab[aria-current="page"] {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, #6d28d9, #be185d 58%, #c2410c);
+  box-shadow: 0 14px 30px rgba(109, 40, 217, 0.24);
+}
+
+.dropzone {
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(120deg, rgba(109, 40, 217, 0.45), rgba(219, 39, 119, 0.4), rgba(14, 116, 144, 0.4)) border-box;
+  border: 1.5px dashed transparent;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.dropzone:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(109, 40, 217, 0.1);
+}
+
+.popular-card {
+  color: #fff;
+  background: linear-gradient(160deg, #5b21b6, #be185d 58%, #c2410c);
+  box-shadow: 0 22px 50px rgba(109, 40, 217, 0.28);
+}
+
+.hero-stage {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(124, 58, 237, 0.18), transparent 42%),
+    radial-gradient(circle at 80% 70%, rgba(219, 39, 119, 0.14), transparent 46%),
+    linear-gradient(180deg, #ffffff, #f3eefc);
 }
 
 .tilt-card {
@@ -70,17 +226,31 @@ body {
   border-radius: inherit;
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, 20%),
-    rgba(255, 255, 255, 0.22),
+    rgba(124, 58, 237, 0.16),
     transparent 42%
   );
-  opacity: 0.7;
+  opacity: 0.85;
+}
+
+@media (min-width: 1024px) {
+  .tool-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .tilt-card {
+  .tilt-card,
+  .btn,
+  .tool-tab,
+  .dropzone {
     transition: none;
+  }
+  .btn:hover,
+  .tool-tab:hover,
+  .dropzone:hover {
+    transform: none;
   }
 }

@@ -1,14 +1,15 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef, type HTMLAttributes, type ReactNode } from "react";
 
 export function TiltCard({
   children,
   className = "",
+  ...props
 }: {
   children: ReactNode;
   className?: string;
-}) {
+} & HTMLAttributes<HTMLDivElement>) {
   const ref = useRef<HTMLDivElement>(null);
 
   function onMove(event: React.PointerEvent<HTMLDivElement>) {
@@ -35,6 +36,7 @@ export function TiltCard({
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       className={`tilt-card glass relative overflow-hidden ${className}`}
+      {...props}
     >
       <span className="specular" />
       <div className="relative z-10">{children}</div>

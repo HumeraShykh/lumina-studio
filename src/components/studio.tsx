@@ -178,20 +178,17 @@ export function Studio({ tool }: { tool: StudioTool }) {
 
   return (
     <section className="mx-auto w-full max-w-6xl px-4 pb-16">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="tool-tabs">
         {TOOLS.map((item) => (
           <a
             key={item.id}
             href={item.href}
-            className={`rounded-2xl border px-4 py-4 transition ${
-              item.id === tool
-                ? "border-green bg-green text-paper shadow-sm"
-                : "border-line bg-card hover:-translate-y-0.5 hover:border-green/40 text-ink"
-            }`}
+            aria-current={item.id === tool ? "page" : undefined}
+            className="tool-tab"
           >
             <div className="font-medium">{item.label}</div>
-            <div className={`mt-1 text-sm ${item.id === tool ? "text-paper/80" : "text-muted"}`}>
-              {item.hint} · {item.cost} {item.cost === 1 ? "credit" : "credits"}
+            <div className={`mt-1 text-sm ${item.id === tool ? "text-white/85" : "text-muted"}`}>
+              {item.hint} · <span className="tabular">{item.cost}</span> {item.cost === 1 ? "credit" : "credits"}
             </div>
           </a>
         ))}
@@ -207,7 +204,7 @@ export function Studio({ tool }: { tool: StudioTool }) {
               id="language"
               value={language}
               onChange={(event) => setLanguage(event.target.value)}
-              className="rounded-full border border-line bg-paper px-3 py-1.5 text-sm"
+              className="rounded-full border border-line bg-white px-3 py-1.5 text-sm"
             >
               <option value="auto">Auto-detect</option>
               <option value="en">English</option>
@@ -225,7 +222,7 @@ export function Studio({ tool }: { tool: StudioTool }) {
               onChange={(event) => setPrompt(event.target.value)}
               rows={5}
               placeholder="A quiet tea stall in Lahore at dusk, steam rising from cups"
-              className="w-full resize-none rounded-2xl border border-line bg-paper px-4 py-3 outline-none focus:border-green"
+              className="w-full resize-none rounded-2xl border border-line bg-white px-4 py-3 outline-none focus:border-green"
             />
             <div className="mt-3 flex flex-wrap gap-2">
               {(["16:9", "9:16", "1:1"] as const).map((value) => (
@@ -233,7 +230,7 @@ export function Studio({ tool }: { tool: StudioTool }) {
                   key={value}
                   type="button"
                   onClick={() => setAspect(value)}
-                  className={`rounded-full px-3 py-1.5 text-sm ${aspect === value ? "bg-ink text-paper" : "border border-line"}`}
+                  className={`btn rounded-full px-3 py-1.5 text-sm ${aspect === value ? "bg-ink text-white" : "border border-line bg-white"}`}
                 >
                   {value}
                 </button>
@@ -241,7 +238,7 @@ export function Studio({ tool }: { tool: StudioTool }) {
               <select
                 value={duration}
                 onChange={(event) => setDuration(Number(event.target.value))}
-                className="rounded-full border border-line bg-paper px-3 py-1.5 text-sm"
+                className="rounded-full border border-line bg-white px-3 py-1.5 text-sm"
               >
                 <option value={4}>4 seconds</option>
                 <option value={6}>6 seconds</option>
@@ -253,7 +250,7 @@ export function Studio({ tool }: { tool: StudioTool }) {
                 type="button"
                 onClick={enhance}
                 disabled={busy || prompt.trim().length < 3}
-                className="rounded-full border border-line px-4 py-2 text-sm font-medium disabled:opacity-50"
+                className="btn btn-secondary px-4 py-2 text-sm"
               >
                 Enhance Prompt
               </button>
@@ -261,7 +258,7 @@ export function Studio({ tool }: { tool: StudioTool }) {
                 type="button"
                 onClick={generate}
                 disabled={busy || prompt.trim().length < 3}
-                className="rounded-full bg-green px-4 py-2 text-sm font-medium text-paper disabled:opacity-50"
+                className="btn btn-primary px-4 py-2 text-sm"
               >
                 Generate video · 10 credits
               </button>
@@ -281,7 +278,7 @@ export function Studio({ tool }: { tool: StudioTool }) {
                 if (file) void onFile(file);
               }}
               onClick={() => fileRef.current?.click()}
-              className="flex min-h-44 w-full flex-col items-center justify-center rounded-2xl border border-dashed border-green/40 bg-paper px-4 text-center"
+              className="dropzone flex min-h-44 w-full flex-col items-center justify-center rounded-2xl bg-white px-4 text-center"
             >
               <span className="font-medium">
                 {tool === "ocr" ? "Drop an image, or paste with Ctrl+V" : "Drop a file here, or click to upload"}
@@ -306,7 +303,7 @@ export function Studio({ tool }: { tool: StudioTool }) {
               <button
                 type="button"
                 onClick={() => void toggleRecord()}
-                className="mt-3 rounded-full border border-line px-4 py-2 text-sm"
+                className="btn btn-secondary mt-3 px-4 py-2 text-sm"
               >
                 {recording ? "Stop recording" : "Record from microphone"}
               </button>
@@ -317,13 +314,13 @@ export function Studio({ tool }: { tool: StudioTool }) {
                   value={youtube}
                   onChange={(event) => setYoutube(event.target.value)}
                   placeholder="Or paste a YouTube URL"
-                  className="flex-1 rounded-full border border-line bg-paper px-4 py-2 text-sm outline-none focus:border-green"
+                  className="flex-1 rounded-full border border-line bg-white px-4 py-2 text-sm outline-none focus:border-green"
                 />
                 <button
                   type="button"
                   onClick={() => void runYoutube()}
                   disabled={busy || !youtube.trim()}
-                  className="rounded-full bg-green px-4 py-2 text-sm font-medium text-paper disabled:opacity-50"
+                  className="btn btn-primary px-4 py-2 text-sm"
                 >
                   Get transcript · 3 credits
                 </button>
@@ -336,7 +333,7 @@ export function Studio({ tool }: { tool: StudioTool }) {
           <div className="mt-5">
             <div className="h-2 overflow-hidden rounded-full bg-line">
               <div
-                className="h-full rounded-full bg-green transition-all"
+                className="h-full rounded-full bg-[linear-gradient(90deg,#6d28d9,#db2777,#ea580c)] transition-all"
                 style={{ width: `${tool === "video" ? progress : 70}%` }}
               />
             </div>
@@ -345,9 +342,13 @@ export function Studio({ tool }: { tool: StudioTool }) {
             </p>
           </div>
         )}
-        {error && <p className="mt-4 text-sm text-red-700">{error}</p>}
+        {error && (
+          <p className="mt-4 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
+            {error}
+          </p>
+        )}
         {sampleNote && (
-          <p className="mt-4 rounded-xl bg-gold/10 px-3 py-2 text-sm text-ink">
+          <p className="mt-4 rounded-xl border border-orange-200 bg-orange-50 px-3 py-2 text-sm text-ink">
             Sample data is showing because a live API key is not set. The layout and credits still work.
           </p>
         )}
@@ -362,7 +363,7 @@ export function Studio({ tool }: { tool: StudioTool }) {
                 <button
                   type="button"
                   onClick={() => setShowTimes((value) => !value)}
-                  className="rounded-full border border-line px-3 py-1.5 text-sm"
+                  className="btn btn-secondary px-3 py-1.5 text-sm"
                 >
                   {showTimes ? "Hide timestamps" : "Show timestamps"}
                 </button>
@@ -371,13 +372,13 @@ export function Studio({ tool }: { tool: StudioTool }) {
                 <button
                   type="button"
                   onClick={() => navigator.clipboard.writeText(display)}
-                  className="rounded-full border border-line px-3 py-1.5 text-sm"
+                  className="btn btn-secondary px-3 py-1.5 text-sm"
                 >
                   Copy
                 </button>
               )}
               {display && (
-                <button type="button" onClick={() => download("transcript.txt", display)} className="rounded-full border border-line px-3 py-1.5 text-sm">
+                <button type="button" onClick={() => download("transcript.txt", display)} className="btn btn-secondary px-3 py-1.5 text-sm">
                   TXT
                 </button>
               )}
@@ -385,18 +386,18 @@ export function Studio({ tool }: { tool: StudioTool }) {
                 <button
                   type="button"
                   onClick={() => void downloadPdf(display)}
-                  className="rounded-full border border-line px-3 py-1.5 text-sm"
+                  className="btn btn-secondary px-3 py-1.5 text-sm"
                 >
                   PDF
                 </button>
               )}
               {result.srt && (
-                <button type="button" onClick={() => download("subtitles.srt", result.srt || "")} className="rounded-full border border-line px-3 py-1.5 text-sm">
+                <button type="button" onClick={() => download("subtitles.srt", result.srt || "")} className="btn btn-secondary px-3 py-1.5 text-sm">
                   SRT
                 </button>
               )}
               {result.videoUrl && (
-                <a href={result.videoUrl} download="lumina-studio.mp4" className="rounded-full bg-green px-3 py-1.5 text-sm text-paper">
+                <a href={result.videoUrl} download="lumina-studio.mp4" className="btn btn-primary px-3 py-1.5 text-sm">
                   Download MP4
                 </a>
               )}
